@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><title>生マイク</title>
+<style>
+:root{color-scheme:light dark;--line:light-dark(#d9ddd9,#3a403c);--sub:light-dark(#59605b,#a3aba5);--ok:light-dark(#1a7f4b,#5fd39a);--ng:light-dark(#a93a1c,#ff9d80)}
+body{width:300px;margin:0;padding:14px;font:14px/1.5 system-ui,"Yu Gothic UI",sans-serif}
+label{display:flex;align-items:flex-start;gap:8px;padding:6px 0;cursor:pointer}
+input{width:18px;height:18px;margin:2px 0 0;accent-color:#1a7f4b;flex:none}
+#head{font-weight:700;font-size:15px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:6px;overflow-wrap:anywhere}
+small{display:block;color:var(--sub);font-size:12px}
+fieldset{border:0;margin:0;padding:0}fieldset:disabled{opacity:.45}
+#state{border-top:1px solid var(--line);margin-top:8px;padding-top:10px;font-size:13px;overflow-wrap:anywhere}
+.ok{color:var(--ok)}.ng{color:var(--ng)}
+button{width:100%;margin-top:10px;padding:8px;font:inherit;font-weight:700;border:0;border-radius:6px;background:#1a7f4b;color:#fff;cursor:pointer}
+[hidden]{display:none!important}
+</style>
+<label id="head"><input type="checkbox" id="on"><span id="site"></span></label>
+<fieldset id="cuts">
+<label><input type="checkbox" id="ns"><span>ノイズ抑制を外す</span></label>
+<label><input type="checkbox" id="agc"><span>自動音量調整を外す</span></label>
+<label><input type="checkbox" id="ec"><span>エコー除去を外す<small>通話ではヘッドホンを使ってください</small></span></label>
+</fieldset>
+<div id="state"></div>
+<button id="reload" hidden>ページを再読み込みして反映</button>
+<script type="module" src="popup.js"></script></html>
